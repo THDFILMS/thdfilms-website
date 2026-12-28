@@ -2,8 +2,9 @@
 const params=new URLSearchParams(location.search),market=params.get('market');
 if(['Chicago','Texas','New Mexico','Colorado','Mexico','Other / remote'].includes(market))document.getElementById('market').value=market;
 if(params.get('service')==='dealership')document.getElementById('service').value='Dealership advertising';
+const packages={essential:'Essential — $995/month',growth:'Growth — $1,995/month',premier:'Premier — $3,495/month',custom:'Custom Video Production — starting at $750'};const requestedPackage=params.get('package');const packageField=document.getElementById('package');if(packageField&&Object.hasOwn(packages,requestedPackage)){packageField.value=packages[requestedPackage];const service=document.getElementById('service');const desired=requestedPackage==='custom'?'Brand video or commercial':'Dealership social media management';if(Array.from(service.options).some(o=>o.value===desired))service.value=desired;}
 const form=document.getElementById('inquiry-form'),status=document.getElementById('email-status'),submit=document.getElementById('submit-inquiry'),fallback=document.getElementById('inquiry-fallback'),copy=document.getElementById('copy-inquiry'),emailFallback=document.getElementById('email-inquiry');
-const labels={name:'Full name',email:'Work email',company:'Company / dealership',phone:'Phone',market:'Market',service:'Service / project',timing:'Timeframe',budget:'Budget',details:'Details',website:'Website / social media'};
+const labels={name:'Full name',email:'Work email',company:'Company / dealership',phone:'Phone',market:'Market',service:'Service / project',package:'Selected package',timing:'Timeframe',budget:'Budget',details:'Details',website:'Website / social media'};
 let message='';
 form.addEventListener('submit',async e=>{
  e.preventDefault(); if(submit.disabled||!form.reportValidity())return;
